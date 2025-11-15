@@ -1,0 +1,35 @@
+import asyncio
+# تم حذف "bots." من كل سطر لأن الملفات أصبحت في نفس المجلد
+from music_bot_1 import setup_music_bot_1
+from music_bot_2 import setup_music_bot_2
+from music_bot_3 import setup_music_bot_3
+from music_bot_4 import setup_music_bot_4
+from music_bot_5 import setup_music_bot_5
+
+# !!! هام جداً: ضع هنا التوكنات الخمسة المختلفة !!!
+TOKENS = {
+    "bot1": "MTQzNzA3MTg4NTEzMjM2OTkzMA.GDZ0D7.ml4hqfWs1z1vY4qz09SWEXLOcHdyhK77-oDDKI",
+    "bot2": "",
+    "bot3": "",
+    "bot4": "",
+    "bot5": "",
+}
+
+async def run_bot(setup_func, token, name):
+    try:
+        bot = await setup_func()
+        print(f"✅ [Setup] تم إعداد بوت الراديو: {name}")
+        await bot.start(token)
+    except Exception as e:
+        print(f"🔥 [Error] فشل تشغيل بوت {name}: {e}")
+
+async def main():
+    print("🚀 جاري إعداد وتشغيل 5 بوتات راديو...")
+    tasks = [
+        #run_bot(setup_music_bot_1, TOKENS["bot1"], "Music Bot 1"),
+        #run_bot(setup_music_bot_2, TOKENS["bot2"], "Music Bot 2"),
+        #run_bot(setup_music_bot_3, TOKENS["bot3"], "Music Bot 3"),
+        #run_bot(setup_music_bot_4, TOKENS["bot4"], "Music Bot 4"),
+        #run_bot(setup_music_bot_5, TOKENS["bot5"], "Music Bot 5"),
+    ]
+    await asyncio.gather(*tasks)
